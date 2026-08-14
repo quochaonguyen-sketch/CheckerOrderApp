@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { findOrderByCode } from "@/lib/googleSheets";
+import { findOrderByCode } from "@/lib/supabase";
 import { normalizeCode } from "@/lib/normalize";
 import type { LookupErrorResponse, LookupResponse } from "@/types/lookup";
 
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     console.error("Lookup failed", error);
 
     return NextResponse.json<LookupErrorResponse>(
-      { error: "Không thể tra cứu Google Sheets. Vui lòng thử lại." },
+      { error: "Không thể tra cứu dữ liệu từ Supabase. Vui lòng thử lại." },
       { status: 500 }
     );
   }
